@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - Bright Future Academy</title>
+    <link rel="stylesheet" href="home.css">
+    <style>
+        /* Additional styles specific to the gallery page */
+        .gallery-section {
+            padding: 2rem 0;
+        }
+        
+        .gallery-intro {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery-intro h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        .gallery-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .gallery-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-btn {
+            background-color: #f8f9fa;
+            border: 2px solid #3498db;
+            color: #3498db;
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .category-btn:hover, .category-btn.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            aspect-ratio: 4/3;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+        
+        .gallery-caption h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.1rem;
+        }
+        
+        .gallery-caption p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox img {
+            max-width: 100%;
+            max-height: 90vh;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+        
+        .lightbox-prev, .lightbox-next {
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background-color: rgba(0,0,0,0.5);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+        
+        .lightbox-prev:hover, .lightbox-next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .gallery-caption {
+                transform: translateY(0);
+                background: rgba(0,0,0,0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="brand">
+                <img src="images/k.png" alt="Bright Future Academy Logo" class="logo">
+                <div>
+                    <h1>Bright Future Academy Junior School</h1>
+                    <p class="motto">Nurturing Young Minds for a Brighter Tomorrow</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="container">
+            <button class="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section class="gallery-section">
+            <div class="gallery-intro">
+                <h2>Our School Gallery</h2>
+                <p>Take a visual journey through Bright Future Academy Junior School. Explore our campus, classrooms, student activities, and special events that make our school a vibrant learning community.</p>
+            </div>
+            
+            <div class="gallery-categories">
+                <button class="category-btn active" data-category="all">All Photos</button>
+                <button class="category-btn" data-category="campus">Campus</button>
+                <button class="category-btn" data-category="classrooms">Classrooms</button>
+                <button class="category-btn" data-category="activities">Activities</button>
+                <button class="category-btn" data-category="events">Events</button>
+                <button class="category-btn" data-category="sports">Sports</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <!-- Campus Images -->
+                <div class="gallery-item" data-category="campus">
+                    <img src="images/bd.jpeg" alt="Main school building" data-index="0">
+                    <div class="gallery-caption">
+                        <h3>Main School Building</h3>
+                        <p>Our modern school building with spacious classrooms</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="campus">
+                    <img src="images/ft.jpeg" alt="School playground" data-index="1">
+                    <div class="gallery-caption">
+                        <h3>Playground Area</h3>
+                        <p>Safe and well-equipped playground for our students</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="campus">
+                    <img src="images/lib.jpeg" alt="School library" data-index="2">
+                    <div class="gallery-caption">
+                        <h3>School Library</h3>
+                        <p>Our well-stocked library encourages reading and research</p>
+                    </div>
+                </div>
+                
+                <!-- Classroom Images -->
+                <div class="gallery-item" data-category="classrooms">
+                    <img src="images/b.jpg" alt="Primary classroom" data-index="3">
+                    <div class="gallery-caption">
+                        <h3>Primary Classroom</h3>
+                        <p>Bright and engaging learning environment</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="classrooms">
+                    <img src="images/sc.jpeg" alt="Science lab" data-index="4">
+                    <div class="gallery-caption">
+                        <h3>Science Laboratory</h3>
+                        <p>Hands-on learning in our modern science lab</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="classrooms">
+                    <img src="images/cp.jpeg" alt="Computer lab" data-index="5">
+                    <div class="gallery-caption">
+                        <h3>Computer Laboratory</h3>
+                        <p>Technology-integrated learning spaces</p>
+                    </div>
+                </div>
+                
+                <!-- Activities Images -->
+                <div class="gallery-item" data-category="activities">
+                    <img src="images/art.jpeg" alt="Art class" data-index="6">
+                    <div class="gallery-caption">
+                        <h3>Art Class</h3>
+                        <p>Students expressing creativity through art</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="activities">
+                    <img src="images/mus.jpeg" alt="Music lesson" data-index="7">
+                    <div class="gallery-caption">
+                        <h3>Music Lesson</h3>
+                        <p>Developing musical talents and appreciation</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="activities">
+                    <img src="images/d.jpg" alt="Reading time" data-index="8">
+                    <div class="gallery-caption">
+                        <h3>Reading Time</h3>
+                        <p>Developing a love for reading from an early age</p>
+                    </div>
+                </div>
+                
+                <!-- Events Images -->
+                <div class="gallery-item" data-category="events">
+                    <img src="images/anc.jpeg" alt="Annual day celebration" data-index="9">
+                    <div class="gallery-caption">
+                        <h3>Annual Day Celebration</h3>
+                        <p>Students performing at our annual function</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="events">
+                    <img src="images/e.jpg" alt="Science fair" data-index="10">
+                    <div class="gallery-caption">
+                        <h3>Science Fair</h3>
+                        <p>Students showcasing their innovative projects</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="events">
+                    <img src="images/gd.jpeg" alt="Graduation ceremony" data-index="11">
+                    <div class="gallery-caption">
+                        <h3>Graduation Ceremony</h3>
+                        <p>Celebrating our students' achievements</p>
+                    </div>
+                </div>
+                
+                <!-- Sports Images -->
+                <div class="gallery-item" data-category="sports">
+                    <img src="images/pg.jpeg" alt="Sports day" data-index="12">
+                    <div class="gallery-caption">
+                        <h3>Annual Sports Day</h3>
+                        <p>Students participating in various athletic events</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="sports">
+                    <img src="images/ft.jpeg" alt="Football match" data-index="13">
+                    <div class="gallery-caption">
+                        <h3>Football Match</h3>
+                        <p>Developing teamwork and sportsmanship</p>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="sports">
+                    <img src="images/sw.jpeg" alt="Swimming lessons" data-index="14">
+                    <div class="gallery-caption">
+                        <h3>Swimming Lessons</h3>
+                        <p>Water safety and swimming skills development</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Lightbox for image viewing -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightbox-close">&times;</span>
+        <div class="lightbox-nav">
+            <span class="lightbox-prev" id="lightbox-prev">&#10094;</span>
+            <span class="lightbox-next" id="lightbox-next">&#10095;</span>
+        </div>
+        <div class="lightbox-content">
+            <img id="lightbox-img" src="" alt="">
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Bright Future Academy Junior School. All Rights Reserved.</p>
+            <p>Designed with ❤️ for the future leaders of Uganda</p>
+        </div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+    <script>
+        // Gallery functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Category filtering
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            categoryButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active button
+                    categoryButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    
+                    // Filter items
+                    galleryItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+            
+            let currentImageIndex = 0;
+            const images = Array.from(document.querySelectorAll('.gallery-item img'));
+            
+            // Open lightbox when image is clicked
+            galleryItems.forEach(item => {
+                const img = item.querySelector('img');
+                img.addEventListener('click', function() {
+                    currentImageIndex = parseInt(this.getAttribute('data-index'));
+                    updateLightbox();
+                    lightbox.style.display = 'flex';
+                });
+            });
+            
+            // Close lightbox
+            lightboxClose.addEventListener('click', function() {
+                lightbox.style.display = 'none';
+            });
+            
+            // Navigate lightbox
+            lightboxPrev.addEventListener('click', function() {
+                currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                updateLightbox();
+            });
+            
+            lightboxNext.addEventListener('click', function() {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                updateLightbox();
+            });
+            
+            // Close lightbox when clicking outside the image
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.style.display = 'none';
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (lightbox.style.display === 'flex') {
+                    if (e.key === 'Escape') {
+                        lightbox.style.display = 'none';
+                    } else if (e.key === 'ArrowLeft') {
+                        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                        updateLightbox();
+                    } else if (e.key === 'ArrowRight') {
+                        currentImageIndex = (currentImageIndex + 1) % images.length;
+                        updateLightbox();
+                    }
+                }
+            });
+            
+            function updateLightbox() {
+                const currentImage = images[currentImageIndex];
+                lightboxImg.src = currentImage.src;
+                lightboxImg.alt = currentImage.alt;
+                
+                // Get caption from parent gallery item
+                const galleryItem = currentImage.closest('.gallery-item');
+                const caption = galleryItem.querySelector('.gallery-caption');
+                lightboxCaption.innerHTML = caption.innerHTML;
+            }
+        });
+    </script>
+</body>
+</html>
